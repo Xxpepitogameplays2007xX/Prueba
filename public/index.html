@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Header dinámico</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background: white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .logo img { height: 40px; }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #1b1b7a;
+      font-weight: 500;
+    }
+    .btn-whatsapp {
+      background: #1b1b7a;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+    .btn-whatsapp img {
+      margin-left: 8px;
+      height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" id="logo"></div>
+    <nav id="menu"></nav>
+    <a href="https://wa.me/123456789" class="btn-whatsapp">
+      Escríbenos <img src="whatsapp.png" alt="WhatsApp">
+    </a>
+  </header>
+
+  <script>
+    async function loadHeader() {
+      const res = await fetch("http://localhost:3000/api/header");
+      const data = await res.json();
+
+      if (data.docs.length > 0) {
+        const headerData = data.docs[0];
+
+
+        const logoDiv = document.getElementById("logo");
+        const logoImg = document.createElement("img");
+        logoImg.src = "http://localhost:3000" + headerData.logo.url;
+        logoImg.alt = headerData.logo.alt;
+        logoDiv.appendChild(logoImg);
+
+
+        const menuDiv = document.getElementById("menu");
+        headerData.menu.forEach(item => {
+          const link = document.createElement("a");
+          link.href = item.url;
+          link.textContent = item.label;
+          menuDiv.appendChild(link);
+        });
+      }
+    }
+
+    loadHeader();
+  </script>
+</body>
+</html>
